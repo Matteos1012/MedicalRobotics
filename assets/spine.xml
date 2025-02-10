@@ -1,0 +1,266 @@
+<mujoco model="hand">
+  <compiler meshdir="Model_Scale" texturedir="Model_Scale"/>
+
+  <compiler angle="radian"/>
+
+  <option timestep="0.005" noslip_iterations="4" />
+
+  <size njmax="900" nconmax="300" nkey="1"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+    <map znear="0.001"/>
+    <scale jointlength="8" jointwidth="0.5" framelength="2" framewidth="0.3"/>
+  </visual>
+
+  <equality>
+    <weld body1="Prototipo_Vertebra_C7.stl" body2="world" solref="0.02 1" solimp="0.9 0.95 0.001"/>
+  </equality>
+
+  <statistic meansize="0.01" extent="1"/>
+
+  <default>
+    <!-- <joint limited="true" solreflimit="0.01 1" solimplimit="0.9 0.99 0.01" stiffness="0.1" armature="0.0001" damping="0.01"/> -->
+    <geom friction="0.9" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+    <tendon rgba="0.5 0 0 1"/>
+    <general ctrllimited="true" ctrlrange="-5 5" dyntype="filter" dynprm="0.05" gainprm="0.02"/>
+    <default class="collision_primitive">
+      <geom type="capsule" contype="1" conaffinity="1" condim="1" group="3" rgba="0 0.5 0.5 1" density="300"/>
+    </default>
+    <default class="bone">
+      <geom type="mesh" contype="0" conaffinity="0" group="5" rgba="0.5 0.5 0.5 1" density="1100"/>
+      <default class="light_bone">
+        <geom density="300"/>
+      </default>
+    </default>
+    <default class="finger">
+      <joint group="1" pos="0.012 0 0.01" armature="0.01" damping="3"/>
+      <default class="f">
+        <joint range="-17.5 61.25"/>
+        <general gainprm="20"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="//unnamed_texture_0" type="skybox" builtin="gradient" rgb1="0.6 0.8 0.9" rgb2="0 0 0" width="64" height="64"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.1 0.2 0.3" rgb2="0.2 0.3 0.4" mark="edge" markrgb="0.2 0.3 0.4" width="300" height="300"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance="0.2"/>
+    <mesh name="Prototipo_Arteria_Carotide_DX.stl" file="Prototipo_Arteria_Carotide_DX.stl" />
+    <mesh name="Prototipo_Muscoli_DX.stl" file="Prototipo_Muscoli_DX.stl" />
+    <mesh name="Prototipo_Scocca_Supporto_Posteriore.stl" file="Prototipo_Scocca_Supporto_Posteriore.stl" />
+    <mesh name="Prototipo_Vena_Giugulare_SX.stl" file="Prototipo_Vena_Giugulare_SX.stl" />
+    <mesh name="Prototipo_Disco_Intervertebrale_C6-7.stl" file="Prototipo_Disco_Intervertebrale_C6-7.stl" />
+    <mesh name="Prototipo_Disco_Intervertebrale_C4-5.stl" file="Prototipo_Disco_Intervertebrale_C4-5.stl" />
+    <mesh name="Prototipo_Disco_Intervertebrale_C2-3.stl" file="Prototipo_Disco_Intervertebrale_C2-3.stl" />
+    <mesh name="Prototipo_Vertebre_Supporti.stl" file="Prototipo_Vertebre_Supporti.stl" />
+    <mesh name="Prototipo_Nervo_Vago_DX.stl" file="Prototipo_Nervo_Vago_DX.stl" />
+    <mesh name="Prototipo_Scocca_Staffe.stl" file="Prototipo_Scocca_Staffe.stl" />
+    <mesh name="Prototipo_Midollo_Parte_Interna.stl" file="Prototipo_Midollo_Parte_Interna.stl" />
+    <mesh name="Prototipo_Muscolo_Stern_SX.stl" file="Prototipo_Muscolo_Stern_SX.stl" />
+    <mesh name="Prototipo_Vertebra_C6.stl" file="Prototipo_Vertebra_C6.stl" />
+    <mesh name="Prototipo_Vertebra_C7.stl" file="Prototipo_Vertebra_C7.stl" />
+    <mesh name="Prototipo_Vene-Arterie_Vertebrali_DX.stl" file="Prototipo_Vene-Arterie_Vertebrali_DX.stl" />
+    <mesh name="Prototipo_Vertebra_C5.stl" file="Prototipo_Vertebra_C5.stl" />
+    <mesh name="Prototipo_Pacchetto_Laringe-Trachea.stl" file="Prototipo_Pacchetto_Laringe-Trachea.stl" />
+    <mesh name="Prototipo_Muscolo_Miloioideo_DX.stl" file="Prototipo_Muscolo_Miloioideo_DX.stl" />
+    <mesh name="Prototipo_Vertebra_C4.stl" file="Prototipo_Vertebra_C4.stl" />
+    <mesh name="Prototipo_Disco_Intervertebrale_C3-4.stl" file="Prototipo_Disco_Intervertebrale_C3-4.stl" />
+    <mesh name="Prototipo_Pacchetto_Tessuti.stl" file="Prototipo_Pacchetto_Tessuti.stl" />
+    <mesh name="Prototipo_Legamenti.stl" file="Prototipo_Legamenti.stl" />
+    <mesh name="Prototipo_Disco_Intervertebrale_C5-6.stl" file="Prototipo_Disco_Intervertebrale_C5-6.stl" />
+    <mesh name="Prototipo_Scocca_Interna.stl" file="Prototipo_Scocca_Interna.stl" />
+    <mesh name="Prototipo_Membrana_Giugulare-Carotide_DX.stl" file="Prototipo_Membrana_Giugulare-Carotide_DX.stl" />
+    <mesh name="Prototipo_Vertebra_C1.stl" file="Prototipo_Vertebra_C1.stl" />
+    <mesh name="Prototipo_Vertebra_C3.stl" file="Prototipo_Vertebra_C3.stl" />
+    <mesh name="Prototipo_Vertebra_C2.stl" file="Prototipo_Vertebra_C2.stl" />
+    <mesh name="Prototipo_Muscolo_Stern_DX.stl" file="Prototipo_Muscolo_Stern_DX.stl" />
+    <mesh name="Prototipo_Vene-Arterie_Vertebrali_SX.stl" file="Prototipo_Vene-Arterie_Vertebrali_SX.stl" />
+    <mesh name="Prototipo_Osso_Ioide.stl" file="Prototipo_Osso_Ioide.stl" />
+    <mesh name="Prototipo_Esofago.stl" file="Prototipo_Esofago.stl" />
+    <mesh name="Prototipo_Scocca_Supporto_Muscoli.stl" file="Prototipo_Scocca_Supporto_Muscoli.stl" />
+    <mesh name="Prototipo_Muscolo_Miloioideo_SX.stl" file="Prototipo_Muscolo_Miloioideo_SX.stl" />
+    <mesh name="Prototipo_Midollo_Parte_Esterna.stl" file="Prototipo_Midollo_Parte_Esterna.stl" />
+    <mesh name="Prototipo_Membrana_Giugulare-Carotide_SX.stl" file="Prototipo_Membrana_Giugulare-Carotide_SX.stl" />
+    <mesh name="Prototipo_Flessori_Spinali.stl" file="Prototipo_Flessori_Spinali.stl" />
+    <mesh name="Prototipo_Scocca_Esterna.stl" file="Prototipo_Scocca_Esterna.stl" />
+    <mesh name="Prototipo_Muscoli_SX.stl" file="Prototipo_Muscoli_SX.stl" />
+    <mesh name="Prototipo_Arteria_Carotide_SX.stl" file="Prototipo_Arteria_Carotide_SX.stl" />
+    <mesh name="Prototipo_Vena_Giugulare_DX.stl" file="Prototipo_Vena_Giugulare_DX.stl" />
+    <mesh name="Prototipo_Tiroide.stl" file="Prototipo_Tiroide.stl" />
+    <mesh name="Prototipo_Nervo_Vago_SX.stl" file="Prototipo_Nervo_Vago_SX.stl" />
+  </asset>
+
+  <worldbody>
+    <light name="//unnamed_light_0" directional="true" castshadow="false" pos="0 0 5" diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1"/>
+    <light name="//unnamed_light_1" pos="0 0 4" diffuse="0.6 0.6 0.6" specular="0.2 0.2 0.2"/>
+    <geom name="floor" type="plane" conaffinity="1" size="10 10 0.1" material="grid"/>
+    <body name="phantom_body">
+      <body name="phantom" pos="0 0 0">
+        <site name="root" rgba="0 1 0 1" size="0.01"/>
+        <light name="light" mode="trackcom" pos="0 0 3"/>
+        <!-- <body name="Frame" pos="0 0 0">
+          <geom name="Prototipo_Scocca_Esterna.stl" class="bone" group="1" rgba="1 1 1 1" mesh="Prototipo_Scocca_Esterna.stl"/>
+          <geom name="Prototipo_Scocca_Staffe.stl" class="bone" group="1" rgba="1 1 1 1" mesh="Prototipo_Scocca_Staffe.stl"/>
+          <geom name="Prototipo_Scocca_Supporto_Muscoli.stl" class="bone" group="1" rgba="1 1 1 1" mesh="Prototipo_Scocca_Supporto_Muscoli.stl"/>
+          <geom name="Prototipo_Scocca_Interna.stl" class="bone" group="1" rgba="1 1 1 1" mesh="Prototipo_Scocca_Interna.stl"/>
+          <geom name="Prototipo_Scocca_Supporto_Posteriore.stl" class="bone" group="1" rgba="1 1 1 1" mesh="Prototipo_Scocca_Supporto_Posteriore.stl"/>
+          <geom name="Prototipo_Vertebre_Supporti.stl" class="bone" group="1" rgba="1 1 1 1" mesh="Prototipo_Vertebre_Supporti.stl"/>
+          <geom name="Prototipo_Pacchetto_Tessuti.stl" class="bone" group="1" rgba="1 0.89 0.96 1" mesh="Prototipo_Pacchetto_Tessuti.stl"/>
+        </body> -->
+        <!-- <body name="Muscles" pos="0 0 0">
+          <geom name="Prototipo_Muscoli_DX.stl" class="bone" group="2" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Muscoli_DX.stl"/>
+          <geom name="Prototipo_Muscolo_Stern_SX.stl" class="bone" group="2" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Muscolo_Stern_SX.stl"/>
+          <geom name="Prototipo_Muscolo_Miloioideo_DX.stl" class="bone" group="2" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Muscolo_Miloioideo_DX.stl"/>
+          <geom name="Prototipo_Muscoli_SX.stl" class="bone" group="2" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Muscoli_SX.stl"/>
+          <geom name="Prototipo_Muscolo_Stern_DX.stl" class="bone" group="2" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Muscolo_Stern_DX.stl"/>
+          <geom name="Prototipo_Muscolo_Miloioideo_SX.stl" class="bone" group="2" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Muscolo_Miloioideo_SX.stl"/>
+          <geom name="Prototipo_Flessori_Spinali.stl" class="bone" group="2" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Flessori_Spinali.stl"/>
+        </body>
+        <body name="Various" pos="0 0 0">
+          <geom name="Prototipo_Nervo_Vago_SX.stl" class="bone" group="2" rgba="0.87 0.8 0.28 1" mesh="Prototipo_Nervo_Vago_SX.stl"/>
+          <geom name="Prototipo_Membrana_Giugulare-Carotide_SX.stl" class="bone" group="2" rgba="0 0 0 1" mesh="Prototipo_Membrana_Giugulare-Carotide_SX.stl"/>
+          <geom name="Prototipo_Legamenti.stl" class="bone" group="2" rgba="0.87 0.84 0.69 1" mesh="Prototipo_Legamenti.stl"/>
+          <geom name="Prototipo_Membrana_Giugulare-Carotide_DX.stl" class="bone" group="2" rgba="0 0 0 1" mesh="Prototipo_Membrana_Giugulare-Carotide_DX.stl"/>
+          <geom name="Prototipo_Pacchetto_Laringe-Trachea.stl" class="bone" group="2" rgba="0.71 0.86 0.9 1" mesh="Prototipo_Pacchetto_Laringe-Trachea.stl"/>
+          <geom name="Prototipo_Esofago.stl" class="bone" group="2" rgba="0.6545 0.0935 0.068 1" mesh="Prototipo_Esofago.stl"/>
+          <geom name="Prototipo_Nervo_Vago_DX.stl" class="bone" group="2" rgba="0.87 0.8 0.28 1" mesh="Prototipo_Nervo_Vago_DX.stl"/>
+          <geom name="Prototipo_Osso_Ioide.stl" class="bone" group="2" rgba="0.86 0.81 0.57 1" mesh="Prototipo_Osso_Ioide.stl"/>
+          <geom name="Prototipo_Tiroide.stl" class="bone" group="2" rgba="0.6545 0.0935 0.068 1" mesh="Prototipo_Tiroide.stl"/>
+        </body>
+        <body name="Veins" pos="0 0 0">
+          <geom name="Prototipo_Vene-Arterie_Vertebrali_DX.stl" class="bone" group="3" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Vene-Arterie_Vertebrali_DX.stl"/>
+          <geom name="Prototipo_Arteria_Carotide_SX.stl" class="bone" group="3" rgba="1 0 0.01 1" mesh="Prototipo_Arteria_Carotide_SX.stl"/>
+          <geom name="Prototipo_Vena_Giugulare_DX.stl" class="bone" group="3" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Vena_Giugulare_DX.stl"/>
+          <geom name="Prototipo_Vena_Giugulare_SX.stl" class="bone" group="3" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Vena_Giugulare_SX.stl"/>
+          <geom name="Prototipo_Vene-Arterie_Vertebrali_SX.stl" class="bone" group="3" rgba="0.8245 0.1358 0.3007 1" mesh="Prototipo_Vene-Arterie_Vertebrali_SX.stl"/>
+          <geom name="Prototipo_Arteria_Carotide_DX.stl" class="bone" group="3" rgba="1 0 0.01 1" mesh="Prototipo_Arteria_Carotide_DX.stl"/>
+        </body> -->
+        <body name="Medulla" pos="0 0 0">
+          <geom name="Prototipo_Midollo_Parte_Interna.stl" class="bone" group="4" rgba="0.87 0.8 0.28 1" mesh="Prototipo_Midollo_Parte_Interna.stl"/>
+          <geom name="Prototipo_Midollo_Parte_Esterna.stl" class="bone" group="4" rgba="0.87 0.8 0.28 1" mesh="Prototipo_Midollo_Parte_Esterna.stl"/>
+        </body> 
+
+        <body name="Spine" pos="-0.0003621 0.1518 2.12">
+          <body  gravcomp="1" name="Prototipo_Vertebra_C1.stl" pos="0.000427 2.51 0.203" >
+            <joint name="Prototipo_Vertebra_C1" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+            <geom name="Prototipo_Vertebra_C1.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.81 0.87 0.56 1" pos="-6.487e-05 -2.662 -2.323" mesh="Prototipo_Vertebra_C1.stl"/>
+            <body  gravcomp="1" name="Prototipo_Vertebra_C2.stl" pos="-0.0001379 -0.7603 0.08498">
+              <joint name="Prototipo_Vertebra_C2" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+              <geom name="Prototipo_Vertebra_C2.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.81 0.87 0.56 1" pos="7.302e-05 -1.901 -2.408" mesh="Prototipo_Vertebra_C2.stl"/>
+              <body  gravcomp="1" name="Prototipo_Disco_Intervertebrale_C2-3.stl" pos="-0.01287 -0.4765 0.1836">
+                <joint name="Prototipo_Disco_Intervertebrale_C2-3" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+                <geom name="Prototipo_Disco_Intervertebrale_C2-3.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.54 0.67 0.86 1" pos="0.01295 -1.425 -2.592" mesh="Prototipo_Disco_Intervertebrale_C2-3.stl"/>
+                <body  gravcomp="1" name="Prototipo_Vertebra_C3.stl" pos="0.01287 -0.4565 -0.1159">
+                  <joint name="Prototipo_Vertebra_C3" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+                  <geom name="Prototipo_Vertebra_C3.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.81 0.87 0.56 1" pos="7.879e-05 -0.9684 -2.476" mesh="Prototipo_Vertebra_C3.stl"/>
+                  <body  gravcomp="1" name="Prototipo_Disco_Intervertebrale_C3-4.stl" pos="0.003288 -0.3711 0.2778">
+                    <joint name="Prototipo_Disco_Intervertebrale_C3-4" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+                    <geom name="Prototipo_Disco_Intervertebrale_C3-4.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.54 0.67 0.86 1" pos="-0.003209 -0.5973 -2.753" mesh="Prototipo_Disco_Intervertebrale_C3-4.stl"/>
+                    <body  gravcomp="1" name="Prototipo_Vertebra_C4.stl" pos="-0.003276 -0.3532 -0.1898">
+                      <joint name="Prototipo_Vertebra_C4" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+                      <geom name="Prototipo_Vertebra_C4.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.81 0.87 0.56 1" pos="6.656e-05 -0.2441 -2.564" mesh="Prototipo_Vertebra_C4.stl"/>
+                      <body  gravcomp="1" name="Prototipo_Disco_Intervertebrale_C4-5.stl" pos="4.337e-05 -0.4144 0.3436">
+                        <joint name="Prototipo_Disco_Intervertebrale_C4-5" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+                        <geom name="Prototipo_Disco_Intervertebrale_C4-5.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.54 0.67 0.86 1" pos="2.319e-05 0.1703 -2.907" mesh="Prototipo_Disco_Intervertebrale_C4-5.stl"/>
+                        <body  gravcomp="1" name="Prototipo_Vertebra_C5.stl" pos="-4.294e-05 -0.3381 -0.2512">
+                          <joint name="Prototipo_Vertebra_C5" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+                          <geom name="Prototipo_Vertebra_C5.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.81 0.87 0.56 1" pos="6.613e-05 0.5085 -2.656" mesh="Prototipo_Vertebra_C5.stl"/>
+                          <body  gravcomp="1" name="Prototipo_Disco_Intervertebrale_C5-6.stl" pos="-0.0003665 -0.5022 0.3284">
+                            <joint name="Prototipo_Disco_Intervertebrale_C5-6" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+                            <geom name="Prototipo_Disco_Intervertebrale_C5-6.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.54 0.67 0.86 1" pos="0.0004326 1.011 -2.984" mesh="Prototipo_Disco_Intervertebrale_C5-6.stl"/>
+                            <body  gravcomp="1" name="Prototipo_Vertebra_C6.stl" pos="0.0003484 -0.2654 -0.3118">
+                              <joint name="Prototipo_Vertebra_C6" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+                              <geom name="Prototipo_Vertebra_C6.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.81 0.87 0.56 1" pos="8.418e-05 1.276 -2.673" mesh="Prototipo_Vertebra_C6.stl"/>
+                              <body  gravcomp="1" name="Prototipo_Disco_Intervertebrale_C6-7.stl" pos="0.0003012 -0.5286 0.2182">
+                                <joint name="Prototipo_Disco_Intervertebrale_C6-7" type="hinge" springdamper="100 20"  pos="0 0 0" axis="1 0 0" range="-0.05 0.05"/>
+                                <geom name="Prototipo_Disco_Intervertebrale_C6-7.stl" class="bone" contype="2" conaffinity="5" group="5" rgba="0.54 0.67 0.86 1" pos="-0.0002171 1.805 -2.891" mesh="Prototipo_Disco_Intervertebrale_C6-7.stl"/>
+                                <body name="Prototipo_Vertebra_C7.stl" pos="-0.0002948 -0.09449 -0.4422">
+                                  <joint name="Prototipo_Vertebra_C7" type="slide" pos="0 0 0" axis="0 0 1" range="-0.05 0.05"/>
+                                  <geom name="Prototipo_Vertebra_C7.stl" class="bone" group="5" rgba="0.81 0.87 0.56 1" pos="7.774e-05 1.899 -2.449" mesh="Prototipo_Vertebra_C7.stl"/>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+       <body pos="0 0 1">
+        <freejoint/>
+        <body>
+      <geom type="capsule" size=".2 .2" rgba=".8 .2 .1 1"/>
+    </body>
+  </body>
+  </worldbody>
+
+    <tendon>
+    <!-- <fixed name="tendon">
+      <joint joint="Prototipo_Vertebra_C1" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C2" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C2-3" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C3" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C3-4" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C4" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C4-5" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C5" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C5-6" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C6" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C6-7" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C7" coef=".05"/>
+    </fixed> -->
+    <fixed name="tendon1">
+      <joint joint="Prototipo_Vertebra_C1" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C2" coef=".05"/>
+    </fixed>
+    <fixed name="tendon2">
+      <joint joint="Prototipo_Vertebra_C2" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C2-3" coef=".05"/>
+    </fixed>
+    <fixed name="tendon3">
+      <joint joint="Prototipo_Disco_Intervertebrale_C2-3" coef=".05"/>  
+      <joint joint="Prototipo_Vertebra_C3" coef=".05"/>
+    </fixed>
+    <fixed name="tendon4">
+      <joint joint="Prototipo_Vertebra_C3" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C3-4" coef=".05"/>
+      </fixed>
+    <fixed name="tendon5">
+    <joint joint="Prototipo_Disco_Intervertebrale_C3-4" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C4" coef=".05"/>
+    </fixed>
+    <fixed name="tendon6">
+    <joint joint="Prototipo_Vertebra_C4" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C4-5" coef=".05"/>
+    </fixed>
+    <fixed name="tendon7">
+    <joint joint="Prototipo_Disco_Intervertebrale_C4-5" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C5" coef=".05"/>
+    </fixed>
+    <fixed name="tendon8">
+    <joint joint="Prototipo_Vertebra_C5" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C5-6" coef=".05"/>
+    </fixed>
+    <fixed name="tendon9">
+     <joint joint="Prototipo_Disco_Intervertebrale_C5-6" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C6" coef=".05"/>
+    </fixed>
+    <fixed name="tendon10">
+    <joint joint="Prototipo_Vertebra_C6" coef=".05"/>
+      <joint joint="Prototipo_Disco_Intervertebrale_C6-7" coef=".05"/>
+    </fixed>
+    <fixed name="tendon11">
+    <joint joint="Prototipo_Disco_Intervertebrale_C6-7" coef=".05"/>
+      <joint joint="Prototipo_Vertebra_C7" coef=".05"/>
+    </fixed>
+  </tendon> 
+
+
+</mujoco>
