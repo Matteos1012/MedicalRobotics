@@ -14,7 +14,7 @@ class TUI(GUI):
         keyboard.Key.right: [0, 0, 1]
     }
     PLUS = [keyboard.KeyCode.from_char('Y'), keyboard.KeyCode.from_char('y')]
-    POINT_KEYS = [keyboard.KeyCode.from_char('1'), keyboard.KeyCode.from_char('2'), keyboard.KeyCode.from_char('3'), keyboard.KeyCode.from_char('4')]
+    POINT_KEYS = [keyboard.KeyCode.from_char('a'), keyboard.KeyCode.from_char('b'), keyboard.KeyCode.from_char('c'), keyboard.KeyCode.from_char('d')]
     RESET_REGISTRATION_KEY = keyboard.KeyCode.from_char('p')
     MOVE_SCALE = 0.5
     

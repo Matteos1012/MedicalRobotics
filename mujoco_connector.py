@@ -108,7 +108,7 @@ class MujocoConnector(Engine):
         # Point 2 coordinates [50, -65, 77.5] (x, y, z) [mm] (vite laterale lato sinistro verso l'utente)
         # Point 3 coordinates [50, 25, 50] (x, y, z) [mm] (vite centrale staffa centrale)
         # Point 4 coordinates [42.5, 102.5, 27.5] (x, y, z) [mm] (vite laterale lato destro in basso)
-        self._model_points = np.array([[2.5, -65, 82.5], [50, -65, 77.5], [50, 25, 50], [42.5, 102.5, 27.5]])/1000
+        self._model_points = np.array([[2.5, -65, 82.5], [50, -65, 77.5], [50, 25, 50], [42.5, 102.5, 27.5]])/100
         for i in range(len(self._model_points)):
             self._model_points[i] = rot @ self._model_points[i] + model_position
         print(self._model_points)
@@ -121,7 +121,7 @@ class MujocoConnector(Engine):
         self._last_tooltip_pose = (position, rotation)
 
     def assign_tooltip_pose(self, point_id):
-        self._points[point_id] = self._last_tool_pose[0]
+        self._points[point_id] = self._last_tooltip_pose[0]
         print("Assigned point ", point_id, " to ", self._last_tooltip_pose[0])
         print(self._points)
         print(self.data.mocap_pos[self._phantom_mocap])
@@ -131,17 +131,23 @@ class MujocoConnector(Engine):
             return False, None
         else:
             print("All points assigned")
-            T, rot = self.apply_registration()
+            M = self.apply_registration()
             self._requested_registration = False
-            new_pos = self.data.mocap_pos[self._phantom_mocap]
-            return True, new_pos
+            return True, M
     
     def check_registration_request(self):
         return self._requested_registration
 
+    def check_tooltip_distance(self):
+        medulla_id = self.model.geom("Prototipo_Midollo_Parte_Esterna.stl").id
+        tool_id = self.model.geom("polaris_tool_modified.stl").id
+        fromto = np.empty(6, np.float64)
+        distance = mj.mj_geomDistance(self.model, self.data, medulla_id, tool_id, 200, fromto)
+        return distance
+
     def apply_registration(self):
-        p1_t = self._model_points
-        p2_t = self._points
+        p1_t = self._points
+        p2_t = self._model_points
         p1 = p1_t.transpose()
         p2 = p2_t.transpose()
 
@@ -164,14 +170,10 @@ class MujocoConnector(Engine):
         #Calculate rotation matrix
         rot = np.matmul(V_t.transpose(),U.transpose()) 
         #assert np.allclose(np.linalg.det(rot), 1.0), "Rotation matrix of N-point registration not 1, see paper Arun et al."
-        quat = R.from_matrix(rot).as_quat()
+        quat = R.from_matrix(rot).as_quat(scalar_first=True)
 
         #Calculate translation matrix
         T = p2_c - np.matmul(rot,p1_c)
-
-        # move phantom to the correct location with the correct orientation
-        self.data.mocap_quat[self._phantom_mocap] = quat
-        self.data.mocap_pos[self._phantom_mocap] = (np.matmul(rot, self.data.mocap_pos[self._phantom_mocap].reshape(3, 1)) + T).reshape(3)
 
         #Check result
         result = T + np.matmul(rot,p1)
@@ -184,7 +186,7 @@ class MujocoConnector(Engine):
         M[3, 3] = 1
         print(M)
 
-        return T, rot
+        return M
 
     # Track position and orientation of Oculus controller
     def move_hand(self, hand_id: int, position: list[float], rotation: list[float]):
@@ -374,9 +376,7 @@ class MujocoSimpleVisualizer(Visualizer):
 
         self._orig_x = self.x
         self._orig_y = self.y
-        self._orig_z = self.z
-
-        
+        self._orig_z = self.z 
 
     def render_frame(self):
         self._viewer.sync()

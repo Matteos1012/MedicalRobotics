@@ -1,10 +1,12 @@
-<mujoco model="hand">
+<mujoco model="RomeTechnopolePhantom">
   <size memory="1G" />
   <compiler angle="radian" />
 
   <!-- <option timestep="0.005" noslip_iterations="4"/> -->
 
-  <option solver="CG" tolerance="1e-6" timestep=".0014" integrator="implicitfast" jacobian="sparse"
+  <!-- <option solver="CG" tolerance="1e-6" timestep=".0014" integrator="implicitfast" jacobian="sparse"
+    noslip_iterations="4"> -->
+  <option solver="CG" tolerance="1e-6" timestep=".005" integrator="implicitfast" jacobian="sparse"
     noslip_iterations="4">
     <!-- <flag gravity="disable" /> -->
   </option>
@@ -229,68 +231,68 @@
 
   <!-- Spine Phantom -->
   <asset>
-    <mesh name="Prototipo_Arteria_Carotide_DX.stl" file="Nu_Model/Prototipo_Arteria_Carotide_DX.stl" />
-    <mesh name="Prototipo_Muscoli_DX.stl" file="Nu_Model/Prototipo_Muscoli_DX.stl" />
-    <mesh name="Prototipo_Scocca_Supporto_Posteriore.stl"
-      file="Nu_Model/Prototipo_Scocca_Supporto_Posteriore.stl" />
-    <mesh name="Prototipo_Vena_Giugulare_SX.stl" file="Nu_Model/Prototipo_Vena_Giugulare_SX.stl" />
+    <!-- <mesh name="Prototipo_Arteria_Carotide_DX.stl" file="Nu_Model/Prototipo_Arteria_Carotide_DX.stl" /> -->
+    <!-- <mesh name="Prototipo_Muscoli_DX.stl" file="Nu_Model/Prototipo_Muscoli_DX.stl" /> -->
+    <!-- <mesh name="Prototipo_Scocca_Supporto_Posteriore.stl"
+      file="Nu_Model/Prototipo_Scocca_Supporto_Posteriore.stl" /> -->
+    <!-- <mesh name="Prototipo_Vena_Giugulare_SX.stl" file="Nu_Model/Prototipo_Vena_Giugulare_SX.stl" /> -->
     <mesh name="Prototipo_Disco_Intervertebrale_C6-7.stl"
       file="Nu_Model/Prototipo_Disco_Intervertebrale_C6-7.stl" />
     <mesh name="Prototipo_Disco_Intervertebrale_C4-5.stl"
       file="Nu_Model/Prototipo_Disco_Intervertebrale_C4-5.stl" />
     <mesh name="Prototipo_Disco_Intervertebrale_C2-3.stl"
       file="Nu_Model/Prototipo_Disco_Intervertebrale_C2-3.stl" />
-    <mesh name="Prototipo_Vertebre_Supporti.stl" file="Nu_Model/Prototipo_Vertebre_Supporti.stl" />
+    <!-- <mesh name="Prototipo_Vertebre_Supporti.stl" file="Nu_Model/Prototipo_Vertebre_Supporti.stl" /> -->
     <mesh name="Prototipo_Nervo_Vago_DX.stl" file="Nu_Model/Prototipo_Nervo_Vago_DX.stl" />
-    <mesh name="Prototipo_Scocca_Staffe.stl" file="Nu_Model/Prototipo_Scocca_Staffe.stl" />
+    <!-- <mesh name="Prototipo_Scocca_Staffe.stl" file="Nu_Model/Prototipo_Scocca_Staffe.stl" /> -->
     <mesh name="Prototipo_Midollo_Parte_Interna.stl"
       file="Nu_Model/Prototipo_Midollo_Parte_Interna.stl" />
-    <mesh name="Prototipo_Muscolo_Stern_SX.stl" file="Nu_Model/Prototipo_Muscolo_Stern_SX.stl" />
+    <!-- <mesh name="Prototipo_Muscolo_Stern_SX.stl" file="Nu_Model/Prototipo_Muscolo_Stern_SX.stl" /> -->
     <mesh name="Prototipo_Vertebra_C6.stl" file="Nu_Model/Prototipo_Vertebra_C6.stl" />
     <mesh name="Prototipo_Vertebra_C7.stl" file="Nu_Model/Prototipo_Vertebra_C7.stl" />
     <mesh name="Prototipo_Vene-Arterie_Vertebrali_DX.stl"
       file="Nu_Model/Prototipo_Vene-Arterie_Vertebrali_DX.stl" />
     <mesh name="Prototipo_Vertebra_C5.stl" file="Nu_Model/Prototipo_Vertebra_C5.stl" />
-    <mesh name="Prototipo_Pacchetto_Laringe-Trachea.stl"
-      file="Nu_Model/Prototipo_Pacchetto_Laringe-Trachea.stl" />
-    <mesh name="Prototipo_Muscolo_Miloioideo_DX.stl"
-      file="Nu_Model/Prototipo_Muscolo_Miloioideo_DX.stl" />
+    <!-- <mesh name="Prototipo_Pacchetto_Laringe-Trachea.stl"
+      file="Nu_Model/Prototipo_Pacchetto_Laringe-Trachea.stl" /> -->
+    <!-- <mesh name="Prototipo_Muscolo_Miloioideo_DX.stl"
+      file="Nu_Model/Prototipo_Muscolo_Miloioideo_DX.stl" /> -->
     <mesh name="Prototipo_Vertebra_C4.stl" file="Nu_Model/Prototipo_Vertebra_C4.stl" />
     <mesh name="Prototipo_Disco_Intervertebrale_C3-4.stl"
       file="Nu_Model/Prototipo_Disco_Intervertebrale_C3-4.stl" />
-    <mesh name="Prototipo_Pacchetto_Tessuti.stl" file="Nu_Model/Prototipo_Pacchetto_Tessuti.stl" />
-    <mesh name="Prototipo_Legamenti.stl" file="Nu_Model/Prototipo_Legamenti.stl" />
+    <!-- <mesh name="Prototipo_Pacchetto_Tessuti.stl" file="Nu_Model/Prototipo_Pacchetto_Tessuti.stl" /> -->
+    <!-- <mesh name="Prototipo_Legamenti.stl" file="Nu_Model/Prototipo_Legamenti.stl" /> -->
     <mesh name="Prototipo_Disco_Intervertebrale_C5-6.stl"
       file="Nu_Model/Prototipo_Disco_Intervertebrale_C5-6.stl" />
-    <mesh name="Prototipo_Scocca_Interna.stl" file="Nu_Model/Prototipo_Scocca_Interna.stl" />
-    <mesh name="Prototipo_Membrana_Giugulare-Carotide_DX.stl"
-      file="Nu_Model/Prototipo_Membrana_Giugulare-Carotide_DX.stl" />
+    <!-- <mesh name="Prototipo_Scocca_Interna.stl" file="Nu_Model/Prototipo_Scocca_Interna.stl" /> -->
+    <!-- <mesh name="Prototipo_Membrana_Giugulare-Carotide_DX.stl"
+      file="Nu_Model/Prototipo_Membrana_Giugulare-Carotide_DX.stl" /> -->
     <mesh name="Prototipo_Vertebra_C1.stl" file="Nu_Model/Prototipo_Vertebra_C1.stl" />
     <mesh name="Prototipo_Vertebra_C3.stl" file="Nu_Model/Prototipo_Vertebra_C3.stl" />
     <mesh name="Prototipo_Vertebra_C2.stl" file="Nu_Model/Prototipo_Vertebra_C2.stl" />
-    <mesh name="Prototipo_Muscolo_Stern_DX.stl" file="Nu_Model/Prototipo_Muscolo_Stern_DX.stl" />
+    <!-- <mesh name="Prototipo_Muscolo_Stern_DX.stl" file="Nu_Model/Prototipo_Muscolo_Stern_DX.stl" /> -->
     <mesh name="Prototipo_Vene-Arterie_Vertebrali_SX.stl"
       file="Nu_Model/Prototipo_Vene-Arterie_Vertebrali_SX.stl" />
-    <mesh name="Prototipo_Osso_Ioide.stl" file="Nu_Model/Prototipo_Osso_Ioide.stl" />
-    <mesh name="Prototipo_Esofago.stl" file="Nu_Model/Prototipo_Esofago.stl" />
-    <mesh name="Prototipo_Scocca_Supporto_Muscoli.stl"
-      file="Nu_Model/Prototipo_Scocca_Supporto_Muscoli.stl" />
-    <mesh name="Prototipo_Muscolo_Miloioideo_SX.stl"
-      file="Nu_Model/Prototipo_Muscolo_Miloioideo_SX.stl" />
+    <!-- <mesh name="Prototipo_Osso_Ioide.stl" file="Nu_Model/Prototipo_Osso_Ioide.stl" /> -->
+    <!-- <mesh name="Prototipo_Esofago.stl" file="Nu_Model/Prototipo_Esofago.stl" /> -->
+    <!-- <mesh name="Prototipo_Scocca_Supporto_Muscoli.stl"
+      file="Nu_Model/Prototipo_Scocca_Supporto_Muscoli.stl" /> -->
+    <!-- <mesh name="Prototipo_Muscolo_Miloioideo_SX.stl"
+      file="Nu_Model/Prototipo_Muscolo_Miloioideo_SX.stl" /> -->
     <mesh name="Prototipo_Midollo_Parte_Esterna.stl"
       file="Nu_Model/Prototipo_Midollo_Parte_Esterna.stl" />
-    <mesh name="Prototipo_Membrana_Giugulare-Carotide_SX.stl"
-      file="Nu_Model/Prototipo_Membrana_Giugulare-Carotide_SX.stl" />
-    <mesh name="Prototipo_Flessori_Spinali.stl" file="Nu_Model/Prototipo_Flessori_Spinali.stl" />
-    <mesh name="Prototipo_Scocca_Esterna.stl" file="Nu_Model/Prototipo_Scocca_Esterna.stl" />
-    <mesh name="Prototipo_Muscoli_SX.stl" file="Nu_Model/Prototipo_Muscoli_SX.stl" />
-    <mesh name="Prototipo_Arteria_Carotide_SX.stl" file="Nu_Model/Prototipo_Arteria_Carotide_SX.stl" />
-    <mesh name="Prototipo_Vena_Giugulare_DX.stl" file="Nu_Model/Prototipo_Vena_Giugulare_DX.stl" />
-    <mesh name="Prototipo_Tiroide.stl" file="Nu_Model/Prototipo_Tiroide.stl" />
+    <!-- <mesh name="Prototipo_Membrana_Giugulare-Carotide_SX.stl"
+      file="Nu_Model/Prototipo_Membrana_Giugulare-Carotide_SX.stl" /> -->
+    <!-- <mesh name="Prototipo_Flessori_Spinali.stl" file="Nu_Model/Prototipo_Flessori_Spinali.stl" /> -->
+    <!-- <mesh name="Prototipo_Scocca_Esterna.stl" file="Nu_Model/Prototipo_Scocca_Esterna.stl" /> -->
+    <!-- <mesh name="Prototipo_Muscoli_SX.stl" file="Nu_Model/Prototipo_Muscoli_SX.stl" /> -->
+    <!-- <mesh name="Prototipo_Arteria_Carotide_SX.stl" file="Nu_Model/Prototipo_Arteria_Carotide_SX.stl" /> -->
+    <!-- <mesh name="Prototipo_Vena_Giugulare_DX.stl" file="Nu_Model/Prototipo_Vena_Giugulare_DX.stl" /> -->
+    <!-- <mesh name="Prototipo_Tiroide.stl" file="Nu_Model/Prototipo_Tiroide.stl" /> -->
     <mesh name="Prototipo_Nervo_Vago_SX.stl" file="Nu_Model/Prototipo_Nervo_Vago_SX.stl" />
 
     <!-- Polaris Tool -->
-    <mesh name="polaris_tool.stl" file="polaris_tool.stl" />
+    <mesh name="polaris_tool_modified.stl" file="polaris_tool_modified.stl" />
   </asset>
 
   <equality>
@@ -327,7 +329,7 @@
     <light name="//unnamed_light_0" directional="true" castshadow="false" pos="0 0 5"
       diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1" />
     <light name="//unnamed_light_1" pos="0 0 4" diffuse="0.6 0.6 0.6" specular="0.2 0.2 0.2" />
-    <geom name="floor" type="plane" conaffinity="1" size="10 10 0.1" material="grid" />
+    <geom name="floor" type="plane" conaffinity="1" size="100 100 0.1" material="grid" />
     <!-- _______________________________ Right Hand ________________________________________________ -->
 
     <!-- Right Palm and Mocap  -->
@@ -814,57 +816,59 @@
     </body>
 
 
-    <frame pos="-.1 -.6 0.5" euler="0 0 3.14">
-      <body name="Neck_phantom" childclass="phantom">
-        <geom mesh="Prototipo_Arteria_Carotide_DX.stl" material="vein" class="visual" />
-        <geom mesh="Prototipo_Muscoli_DX.stl" material="muscle" class="visual" />
-        <geom mesh="Prototipo_Scocca_Supporto_Posteriore.stl" material="support" class="visual" />
-        <geom mesh="Prototipo_Vena_Giugulare_SX.stl" material="vein" class="visual" />
-        <geom mesh="Prototipo_Disco_Intervertebrale_C6-7.stl" material="disc" class="visual" />
-        <geom mesh="Prototipo_Disco_Intervertebrale_C4-5.stl" material="disc" class="visual" />
-        <geom mesh="Prototipo_Disco_Intervertebrale_C2-3.stl" material="disc" class="visual" />
-        <geom mesh="Prototipo_Vertebre_Supporti.stl" material="vertebra" class="visual" />
-        <geom mesh="Prototipo_Nervo_Vago_DX.stl" material="nerve" class="visual" />
-        <geom mesh="Prototipo_Scocca_Staffe.stl" material="support" class="visual" />
-        <geom mesh="Prototipo_Midollo_Parte_Interna.stl" material="spinal_cord" class="visual" />
-        <geom mesh="Prototipo_Muscolo_Stern_SX.stl" material="muscle" class="visual" />
-        <geom mesh="Prototipo_Vertebra_C6.stl" material="vertebra" class="visual" />
-        <geom mesh="Prototipo_Vertebra_C7.stl" material="vertebra" class="visual" />
-        <geom mesh="Prototipo_Vene-Arterie_Vertebrali_DX.stl" material="artery" class="visual" />
-        <geom mesh="Prototipo_Vertebra_C5.stl" material="vertebra" class="visual" />
-        <geom mesh="Prototipo_Pacchetto_Laringe-Trachea.stl" material="larynx" class="visual" />
-        <geom mesh="Prototipo_Muscolo_Miloioideo_DX.stl" material="muscle" class="visual" />
-        <geom mesh="Prototipo_Vertebra_C4.stl" material="vertebra" class="visual" />
-        <geom mesh="Prototipo_Disco_Intervertebrale_C3-4.stl" material="disc" class="visual" />
-        <geom mesh="Prototipo_Pacchetto_Tessuti.stl" material="tissue" class="visual" />
-        <geom mesh="Prototipo_Legamenti.stl" material="ligament" class="visual" />
-        <geom mesh="Prototipo_Disco_Intervertebrale_C5-6.stl" material="disc" class="visual" />
-        <geom mesh="Prototipo_Scocca_Interna.stl" material="support" class="visual" />
-        <geom mesh="Prototipo_Membrana_Giugulare-Carotide_DX.stl" material="membrane" class="visual" />
-        <geom mesh="Prototipo_Vertebra_C1.stl" material="vertebra" class="visual" />
-        <geom mesh="Prototipo_Vertebra_C3.stl" material="vertebra" class="visual" />
-        <geom mesh="Prototipo_Vertebra_C2.stl" material="vertebra" class="visual" />
-        <geom mesh="Prototipo_Muscolo_Stern_DX.stl" material="muscle" class="visual" />
-        <geom mesh="Prototipo_Vene-Arterie_Vertebrali_SX.stl" material="artery" class="visual" />
-        <geom mesh="Prototipo_Osso_Ioide.stl" material="bone" class="visual" />
-        <geom mesh="Prototipo_Esofago.stl" material="esophagus" class="visual" />
-        <geom mesh="Prototipo_Scocca_Supporto_Muscoli.stl" material="support" class="visual" />
-        <geom mesh="Prototipo_Muscolo_Miloioideo_SX.stl" material="muscle" class="visual" />
-        <geom mesh="Prototipo_Midollo_Parte_Esterna.stl" material="spinal_cord" class="visual" />
-        <geom mesh="Prototipo_Membrana_Giugulare-Carotide_SX.stl" material="membrane" class="visual" />
-        <geom mesh="Prototipo_Flessori_Spinali.stl" material="muscle" class="visual" />
-        <geom mesh="Prototipo_Scocca_Esterna.stl" material="support" class="visual" />
-        <geom mesh="Prototipo_Muscoli_SX.stl" material="muscle" class="visual" />
-        <geom mesh="Prototipo_Arteria_Carotide_SX.stl" material="artery" class="visual" />
-        <geom mesh="Prototipo_Vena_Giugulare_DX.stl" material="vein" class="visual" />
-        <geom mesh="Prototipo_Tiroide.stl" material="thyroid" class="visual" />
-        <geom mesh="Prototipo_Nervo_Vago_SX.stl" material="nerve" class="visual" />
+    <!-- <frame pos="-.1 -.6 0.5" euler="0 0 3.14"> -->
+    <body name="Neck_phantom_mocap" childclass="phantom" mocap="true" pos="0 0 0" euler="0 0 0">
+      <!-- <geom mesh="Prototipo_Arteria_Carotide_DX.stl" material="vein" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Muscoli_DX.stl" material="muscle" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Scocca_Supporto_Posteriore.stl" material="support" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Vena_Giugulare_SX.stl" material="vein" class="visual" /> -->
+      <geom mesh="Prototipo_Disco_Intervertebrale_C6-7.stl" material="disc" class="visual" />
+      <geom mesh="Prototipo_Disco_Intervertebrale_C4-5.stl" material="disc" class="visual" />
+      <geom mesh="Prototipo_Disco_Intervertebrale_C2-3.stl" material="disc" class="visual" />
+      <!-- <geom mesh="Prototipo_Vertebre_Supporti.stl" material="vertebra" class="visual" /> -->
+      <geom mesh="Prototipo_Nervo_Vago_DX.stl" material="nerve" class="visual" />
+      <!-- <geom mesh="Prototipo_Scocca_Staffe.stl" material="support" class="visual" /> -->
+      <geom mesh="Prototipo_Midollo_Parte_Interna.stl" material="spinal_cord" class="visual" />
+      <!-- <geom mesh="Prototipo_Muscolo_Stern_SX.stl" material="muscle" class="visual" /> -->
+      <geom mesh="Prototipo_Vertebra_C6.stl" material="vertebra" class="visual" />
+      <geom mesh="Prototipo_Vertebra_C7.stl" material="vertebra" class="visual" />
+      <geom mesh="Prototipo_Vene-Arterie_Vertebrali_DX.stl" material="artery" class="visual" />
+      <geom mesh="Prototipo_Vertebra_C5.stl" material="vertebra" class="visual" />
+      <!-- <geom mesh="Prototipo_Pacchetto_Laringe-Trachea.stl" material="larynx" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Muscolo_Miloioideo_DX.stl" material="muscle" class="visual" /> -->
+      <geom mesh="Prototipo_Vertebra_C4.stl" material="vertebra" class="visual" />
+      <geom mesh="Prototipo_Disco_Intervertebrale_C3-4.stl" material="disc" class="visual" />
+      <!-- <geom mesh="Prototipo_Pacchetto_Tessuti.stl" material="tissue" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Legamenti.stl" material="ligament" class="visual" /> -->
+      <geom mesh="Prototipo_Disco_Intervertebrale_C5-6.stl" material="disc" class="visual" />
+      <!-- <geom mesh="Prototipo_Scocca_Interna.stl" material="support" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Membrana_Giugulare-Carotide_DX.stl" material="membrane" class="visual" /> -->
+      <geom mesh="Prototipo_Vertebra_C1.stl" material="vertebra" class="visual" />
+      <geom mesh="Prototipo_Vertebra_C3.stl" material="vertebra" class="visual" />
+      <geom mesh="Prototipo_Vertebra_C2.stl" material="vertebra" class="visual" />
+      <!-- <geom mesh="Prototipo_Muscolo_Stern_DX.stl" material="muscle" class="visual" /> -->
+      <geom mesh="Prototipo_Vene-Arterie_Vertebrali_SX.stl" material="artery" class="visual" />
+      <!-- <geom mesh="Prototipo_Osso_Ioide.stl" material="bone" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Esofago.stl" material="esophagus" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Scocca_Supporto_Muscoli.stl" material="support" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Muscolo_Miloioideo_SX.stl" material="muscle" class="visual" /> -->
+      <body name="Prototipo_Midollo_Parte_Esterna.stl">
+        <geom name="Prototipo_Midollo_Parte_Esterna.stl" mesh="Prototipo_Midollo_Parte_Esterna.stl" material="spinal_cord" class="visual" />
       </body>
-    </frame>
+      <!-- <geom mesh="Prototipo_Membrana_Giugulare-Carotide_SX.stl" material="membrane" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Flessori_Spinali.stl" material="muscle" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Scocca_Esterna.stl" material="support" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Muscoli_SX.stl" material="muscle" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Arteria_Carotide_SX.stl" material="artery" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Vena_Giugulare_DX.stl" material="vein" class="visual" /> -->
+      <!-- <geom mesh="Prototipo_Tiroide.stl" material="thyroid" class="visual" /> -->
+      <geom mesh="Prototipo_Nervo_Vago_SX.stl" material="nerve" class="visual" />
+    </body>
+    
 
-    <body name="polaris_tool_mocap" mocap="true" pos="-.1 -.6 2.5" euler="0 0 3.14">
+    <body name="polaris_tool_mocap" mocap="true" pos="0 0 2" euler="0 -1.57 0">
         <body name="Polaris Tool">
-            <geom mesh="polaris_tool.stl" class="visual"/>
+            <geom name="polaris_tool_modified.stl" mesh="polaris_tool_modified.stl" class="visual"/>
         </body>
     </body>
 

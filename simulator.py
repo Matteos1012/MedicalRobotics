@@ -9,7 +9,8 @@ from guis import TUI
 from benchmarking import Benchmarker, Plotter
 from hand import Hand
 from tool import Tool
-from math import cos
+import pickle
+import os
 
 # libraries
 from contextlib import nullcontext
@@ -42,6 +43,8 @@ def simulation(engine: Engine,
         # If VR is being used, creation of benchmarking
             # if isinstance(visualizer, MujocoXRVisualizer):
             #     visualizer.add_perf_counters(perf_bench, frame_bench)
+        
+        registered = False
 
         print(Style.BRIGHT + Fore.GREEN, f"Done!{Style.NORMAL} Everything is up and running.{Fore.RESET}\n")
         try:
@@ -69,9 +72,27 @@ def simulation(engine: Engine,
                 if tool_provider is not None:
                     # Polaris tool movement tracking, if tracking is enabled
                     for tool in filter(lambda t: t.tracking, tools):
-                        tool_pose = tool_provider.get_tool_pose(tool.id, quaternion = True)
-                        if tool_pose is not None:
+                        tooltip_pose = tool_provider.get_tooltip_pose(tool.id, quaternion = True)
+                        if tooltip_pose is not None:
+                            tool_pose = tool_provider.get_virtual_tool_pose(tool.id, tooltip_pose)
+                            #print(tool_pose)
                             engine.move_tool(tool.id, *tool_pose)
+                            visualizer._viewer.cam.lookat = tool_pose[0]
+                            if not registered:
+                                engine.record_tooltip_pose(tool.id, *tooltip_pose)
+                                registered, M = engine.check_registration_status()
+                                if registered:
+                                    tool.transformation = M
+                                    with open("assets/registration.pkl", "wb") as f:
+                                        pickle.dump(M, f)
+                            if registered:
+                                registered = not engine.check_registration_request()
+                                visualizer._viewer.cam.lookat = [0, 0, 0]
+                        distance = engine.check_tooltip_distance()
+                        if distance < 0.05:
+                            print(Fore.RED + Style.BRIGHT, "WARNING:", Style.NORMAL + f"Distance from medulla: {distance}.\n", Style.RESET_ALL)
+                                
+                
 
                 if weart is not None or True:
                     # Kinematic control of each finger, if haptics is True
@@ -157,9 +178,12 @@ if __name__ == "__main__":
     )
 
     tools = [
-        Tool(id = 0, name="polaris_tool", rom_path = "./assets/8700340- Polaris Passive 4-Marker Probe.rom", 
-             tranformation = [0, 0, 156], tracking = True)
+        Tool(id = 0, name="polaris_tool", rom_path = "./assets/Polaris_passive_4_markers_tooltip.rom", 
+             tooltip_transformation = None, transformation = None , tracking = True)
     ]
+    if os.path.exists("assets/registration.pkl"):
+        with open("assets/registration.pkl", "rb") as f:
+            tools[0].transformation = pickle.load(f)
 
     # SCRIPT
     print("Starting script...\n")
