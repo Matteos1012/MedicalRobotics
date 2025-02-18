@@ -14,6 +14,8 @@ from middle_sim import *
 from annular_sim import *
 from pinky_sim import *
 
+from scipy.spatial.transform import Rotation as R
+
 class MujocoConnector(Engine):
     def __init__(self, xml_path: str, hands: tuple[Hand, Hand], tools: tuple[Tool]):
         """Creates the MuJoCo Connector with the MJCF at the passed path.
@@ -31,6 +33,8 @@ class MujocoConnector(Engine):
         opt = mj.MjvOption()
         self._fetch_hands(hands)
         self._fetch_tools(tools)
+        self._fetch_phantom()
+        self._define_registration_points()
         self._fetch_finger_joints()
         self._fetch_collidable_object()
 
@@ -79,6 +83,9 @@ class MujocoConnector(Engine):
     def _fetch_tools(self, tools: tuple[Tool]):
         self._tool_mocaps = [self.model.body(f"{tool.name}_mocap").mocapid[0] if tool.tracking else 0 for tool in tools]
     
+    def _fetch_phantom(self):
+        self._phantom_mocap = self.model.body("Neck_phantom_mocap").mocapid[0]
+    
     def _fetch_finger_joints(self):
         self.joint_ids ={}
         for hand in ["Right_", "Left_"]:
@@ -86,6 +93,98 @@ class MujocoConnector(Engine):
                 for joint in ["J1", "J2", "J3"]:
                     name = hand + finger + joint
                     self.joint_ids[name] = self.model.actuator(name + ".stl").id
+
+    def _define_registration_points(self):
+        self._requested_registration = True
+        self._points = np.ones((4, 3))*(-1)
+        model_position = self.data.mocap_pos[self._phantom_mocap]
+        model_quat = self.data.mocap_quat[self._phantom_mocap]
+        rot = np.zeros(9)
+        mj.mju_quat2Mat(rot, model_quat)
+        rot = rot.reshape(3, 3)
+        # phantom rivolto con il collo a destra, reference frame al centro in basso del phantom
+        # asse x rivolto verso l'utente, asse y rivolto verso destra, asse z rivolto verso l'alto
+        # Point 1 coordinates [2.5, -65, 82,5] (x, y, z) [mm] (vite centrale lato sinistro)
+        # Point 2 coordinates [50, -65, 77.5] (x, y, z) [mm] (vite laterale lato sinistro verso l'utente)
+        # Point 3 coordinates [50, 25, 50] (x, y, z) [mm] (vite centrale staffa centrale)
+        # Point 4 coordinates [42.5, 102.5, 27.5] (x, y, z) [mm] (vite laterale lato destro in basso)
+        self._model_points = np.array([[2.5, -65, 82.5], [50, -65, 77.5], [50, 25, 50], [42.5, 102.5, 27.5]])/1000
+        for i in range(len(self._model_points)):
+            self._model_points[i] = rot @ self._model_points[i] + model_position
+        print(self._model_points)
+        print(model_position)  
+
+    def reset_registration(self):
+        self._define_registration_points()  
+
+    def record_tooltip_pose(self, tool_id: int, position: list[float], rotation: list[float]):
+        self._last_tooltip_pose = (position, rotation)
+
+    def assign_tooltip_pose(self, point_id):
+        self._points[point_id] = self._last_tool_pose[0]
+        print("Assigned point ", point_id, " to ", self._last_tooltip_pose[0])
+        print(self._points)
+        print(self.data.mocap_pos[self._phantom_mocap])
+
+    def check_registration_status(self) -> bool:
+        if np.any(self._points == -1):
+            return False, None
+        else:
+            print("All points assigned")
+            T, rot = self.apply_registration()
+            self._requested_registration = False
+            new_pos = self.data.mocap_pos[self._phantom_mocap]
+            return True, new_pos
+    
+    def check_registration_request(self):
+        return self._requested_registration
+
+    def apply_registration(self):
+        p1_t = self._model_points
+        p2_t = self._points
+        p1 = p1_t.transpose()
+        p2 = p2_t.transpose()
+
+        print(p1)
+
+        #Calculate centroids
+        p1_c = np.mean(p1, axis = 1).reshape((-1,1)) #If you don't put reshape then the outcome is 1D with no rows/colums and is interpeted as rowvector in next minus operation, while it should be a column vector
+        p2_c = np.mean(p2, axis = 1).reshape((-1,1))
+
+        #Subtract centroids
+        q1 = p1-p1_c
+        q2 = p2-p2_c
+
+        #Calculate covariance matrix
+        H=np.matmul(q1,q2.transpose())
+
+        #Calculate singular value decomposition (SVD)
+        U, X, V_t = np.linalg.svd(H) #the SVD of linalg gives you Vt
+
+        #Calculate rotation matrix
+        rot = np.matmul(V_t.transpose(),U.transpose()) 
+        #assert np.allclose(np.linalg.det(rot), 1.0), "Rotation matrix of N-point registration not 1, see paper Arun et al."
+        quat = R.from_matrix(rot).as_quat()
+
+        #Calculate translation matrix
+        T = p2_c - np.matmul(rot,p1_c)
+
+        # move phantom to the correct location with the correct orientation
+        self.data.mocap_quat[self._phantom_mocap] = quat
+        self.data.mocap_pos[self._phantom_mocap] = (np.matmul(rot, self.data.mocap_pos[self._phantom_mocap].reshape(3, 1)) + T).reshape(3)
+
+        #Check result
+        result = T + np.matmul(rot,p1)
+        print(result)
+        print(p2)
+
+        M = np.zeros((4, 4))
+        M[:3, :3] = rot
+        M[:3, 3:] = T.reshape(3, 1)
+        M[3, 3] = 1
+        print(M)
+
+        return T, rot
 
     # Track position and orientation of Oculus controller
     def move_hand(self, hand_id: int, position: list[float], rotation: list[float]):
@@ -95,7 +194,7 @@ class MujocoConnector(Engine):
     # Track position and orientation of Oculus controller
     def move_tool(self, tool_id: int, position: list[float], rotation: list[float]):
         self.data.mocap_pos[self._tool_mocaps[tool_id]] = position
-        self.data.mocap_quat[self._tool_mocaps[tool_id]] = rotation #quaternion_multiply(rotation, [ 0.5003982, 0.4996018, -0.4999998, -0.4999998 ])
+        self.data.mocap_quat[self._tool_mocaps[tool_id]] = rotation #quaternion_multiply(rotation, [ 0.5003982, 0.4996018, -0.4999998, -0.4999998 ])      
 
     def init_task(self):
         # _______________ Thumb ___________________________________________
@@ -294,11 +393,11 @@ class MujocoSimpleVisualizer(Visualizer):
         self.y = self._orig_y - position[1]
         self.z = self._orig_z - position[2]
 
-
-        self._viewer.cam.azimuth = np.rad2deg(np.arccos(self.z/self._viewer.cam.distance))
+        self._viewer.cam.lookat = [self.x, self.y, self.z]
+        """ self._viewer.cam.azimuth = np.rad2deg(np.arccos(self.z/self._viewer.cam.distance))
         print(self._viewer.cam.azimuth)
         self._viewer.cam.elevation = np.rad2deg(np.arccos(self.x / np.sqrt(self.x**2 + self.y**2)))
         if self.y < 0:
             self._viewer.cam.elevation *= -1
         self._viewer.cam.distance = np.sqrt(self.x**2 + self.y**2 + self.z**2)
-        print(self._viewer.cam.distance)
+        print(self._viewer.cam.distance) """
