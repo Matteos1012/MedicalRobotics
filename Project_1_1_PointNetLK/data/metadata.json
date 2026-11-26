@@ -1,0 +1,41 @@
+{
+  "exposed_parts": [
+    "Prototipo_Muscoli_SX.stl",
+    "Prototipo_Muscoli_DX.stl",
+    "Prototipo_Flessori Spinali.stl",
+    "Prototipo_Vertebra C3.stl",
+    "Prototipo_Vertebra C4.stl",
+    "Prototipo_Vertebra C5.stl"
+  ],
+  "spinal_cord_mesh": "Prototipo_Midollo Parte Esterna.stl",
+  "lab_fiducials_mm": [
+    [
+      2.5,
+      -65.0,
+      82.5
+    ],
+    [
+      50.0,
+      -65.0,
+      77.5
+    ],
+    [
+      50.0,
+      25.0,
+      50.0
+    ],
+    [
+      42.5,
+      102.5,
+      27.5
+    ]
+  ],
+  "tip_rms_3d_mm": 0.3,
+  "max_rot_deg": 25.0,
+  "max_trans_mm": 20.0,
+  "counts": {
+    "train": 600,
+    "val": 60,
+    "test": 30
+  }
+}
